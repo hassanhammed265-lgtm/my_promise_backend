@@ -1,0 +1,83 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  isAdmin   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  profile   Profile?
+
+  //promise
+  promises Promise[]
+
+  @@map("users")
+}
+
+model Profile {
+  id          Int      @id @default(autoincrement())
+  bio         String?
+  fullName    String?
+  lastName    String?
+  phoneNumber String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  avatar      String?
+
+  //user
+  user   User? @relation(fields: [userId], references: [id])
+  userId Int?  @unique
+
+  @@map("profiles")
+}
+
+model Promise {
+  id           Int       @id @default(autoincrement())
+  title        String
+  promiser     String?
+  fullName     String?
+  gender       String?
+  description  String?
+  nextOfKin    String?
+  phone        String?
+  email        String?
+  address      String?
+  dueDate      DateTime?
+  status       String?   @default("pending")
+  priceRequest Float?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  category   Category? @relation(fields: [categoryId], references: [id])
+  categoryId Int?
+
+  user   User @relation(fields: [userId], references: [id])
+  userId Int
+
+  @@map("promises")
+}
+
+model Category {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  promises Promise[]
+
+  @@map("categories")
+}

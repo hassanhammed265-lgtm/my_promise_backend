@@ -1,0 +1,7 @@
+{
+    "Appname": "Promise App - development",
+    "serverUrl": "http://localhost:5000",
+    "PORT": 5000,
+    "appSecret": "hyhuhybsudkhdf==()",
+    "frontendUrl": "http://localhost:5173/"
+}

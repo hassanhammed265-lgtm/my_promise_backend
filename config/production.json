@@ -1,0 +1,5 @@
+{
+    "Appname": "Promise App - production",
+    "serverUrl": "http://localhost:5173/",
+    "PORT": 5000
+}
